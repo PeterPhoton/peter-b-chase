@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.location.replace("https://peterbchase.com/");</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="/">
@@ -27,7 +26,7 @@
   <meta name="twitter:image"       content="https://peterbchase.com/og-image.jpg">
 
   <!-- Preload first gallery image -->
-  <link rel="preload" as="image" href="Sotto%20Voce/10.JPG">
+  <link rel="preload" as="image" href="Sotto%20Voce/1.jpg">
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -908,7 +907,7 @@
       padding: 0.5rem 0;
       background: none;
       border: none;
-      color: rgba(247, 245, 240, 0.75);
+      color: rgba(247, 245, 240, 0.90);
       font-family: 'Raleway', sans-serif;
       font-weight: 300;
       font-size: 0.6rem;
@@ -926,7 +925,7 @@
       padding: 0.5rem 0;
       background: none;
       border: none;
-      color: rgba(247, 245, 240, 0.75);
+      color: rgba(247, 245, 240, 0.90);
       font-family: 'Raleway', sans-serif;
       font-weight: 300;
       font-size: 0.6rem;
@@ -938,15 +937,33 @@
     #gallery-bookmark-close:hover        { color: rgba(247, 245, 240, 1.0); }
     #gallery-bookmark-close:focus-visible { outline: 1px solid rgba(247,245,240,0.4); outline-offset: 5px; }
 
+    #gallery-wander {
+      padding: 0.5rem 0;
+      background: none;
+      border: none;
+      color: rgba(247, 245, 240, 0.90);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.35s ease;
+    }
+    #gallery-wander:hover        { color: rgba(247, 245, 240, 1.0); }
+    #gallery-wander:focus-visible { outline: 1px solid rgba(247,245,240,0.4); outline-offset: 5px; }
+
     /* Light mode overrides */
     #gallery.light               { background: #f7f5f0; }
     #gallery.light .gal-arrow    { color: rgba(25, 22, 15, 0.75); }
     #gallery.light .gal-arrow:hover    { color: rgba(25, 22, 15, 0.60); }
 
     #gallery.light #gallery-close,
-    #gallery.light #gallery-bookmark-close      { color: rgba(25, 22, 15, 0.25); }
+    #gallery.light #gallery-bookmark-close,
+    #gallery.light #gallery-wander             { color: rgba(25, 22, 15, 0.65); }
     #gallery.light #gallery-close:hover,
-    #gallery.light #gallery-bookmark-close:hover { color: rgba(25, 22, 15, 0.60); }
+    #gallery.light #gallery-bookmark-close:hover,
+    #gallery.light #gallery-wander:hover        { color: rgba(25, 22, 15, 0.90); }
 
     /* Gray mode */
     #gallery.gray { background: #808080; }
@@ -1001,6 +1018,7 @@
     #gallery-text {
       position: absolute;
       inset: 0;
+      background: #0c0b09;
       display: flex;
       align-items: center;
       justify-content: flex-start;
@@ -1017,8 +1035,9 @@
       overflow-y: auto;
       cursor: pointer;
     }
-    #gallery.light #gallery-text { color: var(--ink); }
-    .poem-inner { text-align: left; width: fit-content; max-width: 100%; margin-top: auto; margin-bottom: auto; flex-shrink: 0; }
+
+    .poem-inner { text-align: left; width: fit-content; max-width: 100%; flex-shrink: 0; }
+    .poem-inner-title { font-weight: 400; font-size: 1em; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 1.6em 0; }
     .poem-inner p { margin: 0; }
     .poem-inner p + p { margin-top: 1.2em; }
     @media (max-width: 899px) {
@@ -1128,6 +1147,7 @@
     <div id="gallery-close-group">
       <button id="gallery-bookmark-close">⊕ BOOKMARK+CLOSE</button>
       <button id="gallery-close">← Close</button>
+      <button id="gallery-wander">↝ Wander</button>
     </div>
     <img id="gallery-img" alt="Sotto Voce — Peter B Chase" />
     <div id="gallery-text"></div>
@@ -1266,20 +1286,21 @@
         name: 'Sotto Voce',
         seoDescription: 'Quiet, powerful landscapes from around the world — fine art photography by Peter B Chase',
         images: [
-          { src: 'Sotto Voce/10.JPG', alt: 'Misty forested mountain slopes with evergreen trees vanishing into thick cloud, cool greens and grays creating a hushed, atmospheric mood — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/20.jpg', alt: 'Dramatic layered green ridgelines of tropical mountains piercing low golden clouds above a hidden waterfall, Kauai, Hawaii — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/25.JPG', alt: 'Sweeping panorama of snow-capped alpine peaks and sheer cliffs under electric blue skies with billowing clouds, European Alps — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/30.jpg', alt: 'The iconic Tre Cime di Lavaredo rock spires rising through swirling mist under brooding blue-gray skies, Dolomites, Italy — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/35.JPG', alt: 'Lone silhouetted figure stands on a rocky summit above a vast glowing sea of clouds at dusk, Picos de Europa, northern Spain — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/40.jpg', alt: 'Black-and-white panorama of a vast glacier flanked by jagged dark peaks under storm clouds, Mont Blanc massif, France — fine art landscape photography by Peter B Chase' },
-          { type: 'text', content: 'Whiskey\n\nThe bitter crust of rock ground to dust under my boots\nas I finally emerged into the wind\n\nAlone shivering\nI pulled the coarse wool sweater from the orange rucksack\nover my head\nsmelling whiskey and campfire smoke\nand a hundred other trips without you\n\nYou were older, you should have helped me\nfind trails through the canyon\n\nBut I had to search for you\nat the back of the old cemetery\nmy grief washing the dust off your stone' },
-          { src: 'Sotto Voce/45.jpg', alt: 'Panoramic color view of a rugged limestone high-mountain valley dusted with snow under deep blue skies, Picos de Europa, Spain — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/50.JPG', alt: 'Sinuous water-sculpted sandstone walls swirling in warm earth tones of red, rose, and purple, Buckskin Gulch, Utah — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/70.JPG', alt: 'Glowing shaft of light pierces a narrow slot canyon opening, illuminating fire-red sandstone walls rising from deep shadow, Antelope Canyon, Arizona — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/80.jpg', alt: 'Black-and-white close-up of sharply eroded sea cliffs with blade-like vertical ridges and deep striations, Na Pali Coast, Kauai — fine art landscape photography by Peter B Chase' },
-          { src: 'Sotto Voce/110.jpg', alt: 'Blue-toned panorama of jagged Dolomite peaks receding into haze under dramatic storm clouds, northern Italy — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/1.jpg', alt: 'Misty forested mountain slopes with evergreen trees vanishing into thick cloud, cool greens and grays creating a hushed, atmospheric mood — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/2.jpg', alt: 'Dramatic layered green ridgelines of tropical mountains piercing low golden clouds above a hidden waterfall, Kauai, Hawaii — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/3.jpg', alt: 'Sweeping panorama of snow-capped alpine peaks and sheer cliffs under electric blue skies with billowing clouds, European Alps — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/4.jpg', alt: 'The iconic Tre Cime di Lavaredo rock spires rising through swirling mist under brooding blue-gray skies, Dolomites, Italy — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/5.jpg', alt: 'Lone silhouetted figure stands on a rocky summit above a vast glowing sea of clouds at dusk, Picos de Europa, northern Spain — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/6.jpg', alt: 'Black-and-white panorama of a vast glacier flanked by jagged dark peaks under storm clouds, Mont Blanc massif, France — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/7.jpg', alt: 'Panoramic color view of a rugged limestone high-mountain valley dusted with snow under deep blue skies, Picos de Europa, Spain — fine art landscape photography by Peter B Chase' },
+          { type: 'text', title: 'Whiskey', content: 'The bitter crust of rock ground to dust under my boots\nas I finally emerged into the wind\n\nAlone shivering\nI pulled the coarse wool sweater from the orange rucksack\nover my head\nsmelling whiskey and campfire smoke\nand so many other trips without you\n\nYou were older, you should have helped me\nfind trails through the canyon\n\nBut I had to search for you\nat the back of the old cemetery\ncold rain washing the dust off your stone' },
+          { src: 'Sotto Voce/8.jpg', alt: 'Sinuous water-sculpted sandstone walls swirling in warm earth tones of red, rose, and purple, Buckskin Gulch, Utah — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/9.jpg', alt: 'Glowing shaft of light pierces a narrow slot canyon opening, illuminating fire-red sandstone walls rising from deep shadow, Antelope Canyon, Arizona — fine art landscape photography by Peter B Chase' },
+          { type: 'text', title: 'You Don\'t Say', content: '"Do you want Chinese takeout or\nshould I cook?" I ask \nYou say "It doesn\'t matter."  \n"ok" I mutter\n\n"Then maybe we should just go for\na walk?" I ask \nYou say "It doesn\'t matter."\n\nNow I am\nshifting in my seat\n\n"Well then, perhaps we just exist?"\nYour eyes narrow' },
+          { src: 'Sotto Voce/10.jpg', alt: 'Black-and-white close-up of sharply eroded sea cliffs with blade-like vertical ridges and deep striations, Na Pali Coast, Kauai — fine art landscape photography by Peter B Chase' },
+          { src: 'Sotto Voce/11.jpg', alt: 'Blue-toned panorama of jagged Dolomite peaks receding into haze under dramatic storm clouds, northern Italy — fine art landscape photography by Peter B Chase' },
         ],
-        light:           true,
+        gray:            true,
         fade:            true,
         fadeOpenDuration:'1.5s',
         fadeDuration:    800,
@@ -1308,7 +1329,8 @@
     function slideUrl(s)  { return encodeURI(typeof s === 'string' ? s : s.src); }
     function slideAlt(s, mode) { return (typeof s === 'object' && s.alt) ? s.alt : (mode.seoDescription || `${mode.name} — Peter B Chase`); }
     function renderTextSlide(s) {
-      galTextEl.innerHTML = `<div class="poem-inner">${s.content.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+      const t = s.title ? '<p class="poem-inner-title">' + s.title + '</p>' : '';
+      galTextEl.innerHTML = `<div class="poem-inner">${t}${s.content.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
     }
 
     function updateGalArrows() {
@@ -1392,11 +1414,11 @@
         if (firstIsText) {
           renderTextSlide(galImages[galIndex]);
           void galTextEl.offsetWidth;
-          galTextEl.style.transition = dur ? `opacity ${dur} ease` : '';
+          galTextEl.style.transition = 'opacity 500ms cubic-bezier(0.45,0,0.55,1)';
           requestAnimationFrame(() => requestAnimationFrame(() => {
             galTextEl.style.opacity = '1';
             galTextEl.style.pointerEvents = 'auto';
-            if (dur) setTimeout(() => { galTextEl.style.transition = ''; }, parseFloat(dur) * 1000);
+            setTimeout(() => { galTextEl.style.transition = ''; }, 550);
           }));
         } else {
           const doFadeIn = (img) => {
@@ -1424,10 +1446,12 @@
           renderTextSlide(galImages[galIndex]);
           galSection.classList.add('open');
           galSection.removeAttribute('aria-hidden');
+          galTextEl.style.transition = 'opacity 500ms cubic-bezier(0.45,0,0.55,1)';
           requestAnimationFrame(() => requestAnimationFrame(() => {
             galTextEl.style.opacity = '1';
             galTextEl.style.pointerEvents = 'auto';
             updateGalArrows();
+            setTimeout(() => { galTextEl.style.transition = ''; }, 550);
           }));
         } else {
           const loader = new Image();
@@ -1474,11 +1498,11 @@
           galIndex = next;
           if (toText) {
             renderTextSlide(galImages[next]);
-            galTextEl.style.transition = `opacity ${fadeDur}ms ease`;
+            galTextEl.style.transition = 'opacity 500ms cubic-bezier(0.45,0,0.55,1)';
             requestAnimationFrame(() => requestAnimationFrame(() => {
               galTextEl.style.opacity = '1';
               galTextEl.style.pointerEvents = 'auto';
-              setTimeout(() => { galTextEl.style.transition = ''; galDone(); }, fadeDur + 50);
+              setTimeout(() => { galTextEl.style.transition = ''; galDone(); }, 550);
             }));
           } else {
             galImg.style.transition = 'none';
@@ -1504,9 +1528,13 @@
           galImg.style.opacity = '0';
           galImg.style.pointerEvents = 'none';
           renderTextSlide(galImages[next]);
-          galTextEl.style.opacity = '1';
-          galTextEl.style.pointerEvents = 'auto';
-          galDone();
+          galTextEl.style.transition = 'opacity 500ms cubic-bezier(0.45,0,0.55,1)';
+          void galTextEl.offsetWidth;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            galTextEl.style.opacity = '1';
+            galTextEl.style.pointerEvents = 'auto';
+            setTimeout(() => { galTextEl.style.transition = ''; galDone(); }, 550);
+          }));
         } else {
           galTextEl.style.opacity = '0';
           galTextEl.style.pointerEvents = 'none';
@@ -1525,6 +1553,12 @@
     }
 
     galCloseBtn.addEventListener('click', galCloseAndClear);
+    document.getElementById('gallery-wander').addEventListener('click', () => {
+      const slugs = ['sotto-voce','continental-drift','unintelligent-design','solitaire','elegy','fin-del-mundo','still-lives','light-and-language','elation','adagio','sierra'];
+      const current = window.location.pathname.split('/').filter(Boolean)[0] || '';
+      const others = slugs.filter(s => s !== current);
+      window.location.href = '/' + others[Math.floor(Math.random() * others.length)] + '/';
+    });
     galBookmarkCloseBtn.addEventListener('click', () => {
       localStorage.setItem('gallery-pos-' + galKey, galIndex);
       galClose();

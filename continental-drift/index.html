@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>window.location.replace("https://peterbchase.com/");</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="/">
@@ -21,7 +20,7 @@
   <meta name="twitter:title"       content="Continental Drift — Peter B Chase Fine Art Photography">
   <meta name="twitter:description" content="Eclectic and idiosyncratic portraits of modern Europeans — fine art photography by Peter B Chase">
   <meta name="twitter:image"       content="https://peterbchase.com/og-image.jpg">
-  <link rel="preload" as="image" href="Continental%20Drift/5.jpg">
+  <link rel="preload" as="image" href="Continental%20Drift/1.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -184,17 +183,20 @@
     #gallery-prev { left: 0; }
     #gallery-next { right: 0; }
     #gallery-close-group { position: absolute; top: 1rem; left: 0.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; z-index: 10; }
-    #gallery-close { position: static; padding: 0.5rem 0; background: none; border: none; color: rgba(247, 245, 240, 0.75); font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 0.6rem; letter-spacing: 0.38em; text-transform: uppercase; cursor: pointer; transition: color 0.35s ease; }
+    #gallery-close { position: static; padding: 0.5rem 0; background: none; border: none; color: rgba(247, 245, 240, 0.90); font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 0.6rem; letter-spacing: 0.38em; text-transform: uppercase; cursor: pointer; transition: color 0.35s ease; }
     #gallery-close:hover { color: rgba(247, 245, 240, 1.0); }
     #gallery-close:focus-visible { outline: 1px solid rgba(247,245,240,0.4); outline-offset: 5px; }
-    #gallery-bookmark-close { display: none; padding: 0.5rem 0; background: none; border: none; color: rgba(247, 245, 240, 0.75); font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 0.6rem; letter-spacing: 0.38em; text-transform: uppercase; cursor: pointer; transition: color 0.35s ease; }
+    #gallery-bookmark-close { display: none; padding: 0.5rem 0; background: none; border: none; color: rgba(247, 245, 240, 0.90); font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 0.6rem; letter-spacing: 0.38em; text-transform: uppercase; cursor: pointer; transition: color 0.35s ease; }
     #gallery-bookmark-close:hover { color: rgba(247, 245, 240, 1.0); }
     #gallery-bookmark-close:focus-visible { outline: 1px solid rgba(247,245,240,0.4); outline-offset: 5px; }
+    #gallery-wander { padding: 0.5rem 0; background: none; border: none; color: rgba(247, 245, 240, 0.90); font-family: 'Raleway', sans-serif; font-weight: 300; font-size: 0.6rem; letter-spacing: 0.38em; text-transform: uppercase; cursor: pointer; transition: color 0.35s ease; }
+    #gallery-wander:hover { color: rgba(247, 245, 240, 1.0); }
+    #gallery-wander:focus-visible { outline: 1px solid rgba(247,245,240,0.4); outline-offset: 5px; }
     #gallery.light { background: #f7f5f0; }
     #gallery.light .gal-arrow { color: rgba(25, 22, 15, 0.75); }
     #gallery.light .gal-arrow:hover { color: rgba(25, 22, 15, 0.60); }
-    #gallery.light #gallery-close, #gallery.light #gallery-bookmark-close { color: rgba(25, 22, 15, 0.25); }
-    #gallery.light #gallery-close:hover, #gallery.light #gallery-bookmark-close:hover { color: rgba(25, 22, 15, 0.60); }
+    #gallery.light #gallery-close, #gallery.light #gallery-bookmark-close, #gallery.light #gallery-wander { color: rgba(25, 22, 15, 0.65); }
+    #gallery.light #gallery-close:hover, #gallery.light #gallery-bookmark-close:hover, #gallery.light #gallery-wander:hover { color: rgba(25, 22, 15, 0.90); }
     #gallery.gray { background: #808080; }
     #gal-counter { position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%); font-family: 'Raleway', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; color: rgba(247, 245, 240, 1.0); pointer-events: none; display: none; }
     #gal-info { position: absolute; bottom: 3.2rem; left: 50%; transform: translateX(-50%); font-family: 'Raleway', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; color: rgba(247, 245, 240, 0.9); background: rgba(0, 0, 0, 0.55); padding: 0.25rem 0.6rem; border-radius: 3px; pointer-events: none; white-space: nowrap; max-width: 80vw; }
@@ -202,9 +204,10 @@
     #gal-info .gal-info-alt { display: block; margin-top: 0.3rem; font-style: italic; letter-spacing: 0.04em; opacity: 0.85; }
     #gallery.light #gal-info { color: rgba(25, 22, 15, 0.9); background: rgba(247, 245, 240, 0.7); }
     #gallery-close.at-end, #gallery.light #gallery-close.at-end { color: rgba(25, 22, 15, 1.0) !important; }
-    #gallery-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-start; flex-direction: column; font-family: 'Raleway', sans-serif; font-weight: 400; font-size: clamp(0.75rem, 1.4vw, 1rem); line-height: 1.75; color: #f7f5f0; padding: clamp(3.5rem, 6vh, 5rem) clamp(4rem, 8vw, 8rem) clamp(2.5rem, 4vh, 4rem); opacity: 0; pointer-events: none; letter-spacing: 0.18em; overflow-y: auto; cursor: pointer; }
-    #gallery.light #gallery-text { color: var(--ink); }
-    .poem-inner { text-align: left; width: fit-content; max-width: 100%; margin-top: auto; margin-bottom: auto; flex-shrink: 0; }
+    #gallery-text { position: absolute; inset: 0; background: #0c0b09; display: flex; align-items: center; justify-content: flex-start; flex-direction: column; font-family: 'Raleway', sans-serif; font-weight: 400; font-size: clamp(0.75rem, 1.4vw, 1rem); line-height: 1.75; color: #f7f5f0; padding: clamp(3.5rem, 6vh, 5rem) clamp(4rem, 8vw, 8rem) clamp(2.5rem, 4vh, 4rem); opacity: 0; pointer-events: none; letter-spacing: 0.18em; overflow-y: auto; cursor: pointer; }
+
+    .poem-inner { text-align: left; width: fit-content; max-width: 100%; flex-shrink: 0; }
+    .poem-inner-title { font-weight: 400; font-size: 1em; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 1.6em 0; }
     .poem-inner p { margin: 0; }
     .poem-inner p + p { margin-top: 1.2em; }
     @media (max-width: 899px) { #gallery-text { padding: 4rem 3.5rem 2rem; font-size: clamp(0.75rem, 3vw, 0.9rem); line-height: 1.6; } .poem-inner { width: 100%; } .poem-inner p + p { margin-top: 0.8em; } }
@@ -277,6 +280,7 @@
     <div id="gallery-close-group">
       <button id="gallery-bookmark-close">⊕ BOOKMARK+CLOSE</button>
       <button id="gallery-close">← Close</button>
+      <button id="gallery-wander">↝ Wander</button>
     </div>
     <img id="gallery-img" alt="Continental Drift — Peter B Chase" />
     <div id="gallery-text"></div>
@@ -397,23 +401,23 @@
         name: 'Continental Drift',
         seoDescription: 'Eclectic and idiosyncratic portraits of modern Europeans — fine art photography by Peter B Chase',
         images: [
-          { src: 'Continental Drift/5.jpg', alt: 'Smiling woman in orange jacket and wide-brimmed sun hat rides a vintage Ape tuk-tuk through a sunlit Italian piazza — fine art portrait photography by Peter B Chase' },
-          { src: 'Continental Drift/7.JPG', alt: 'Two boys in white martial arts uniforms play street soccer before a wall of torn concert posters in Bilbao, Spain — fine art street photography by Peter B Chase' },
-          { src: 'Continental Drift/10.jpg', alt: 'Sun-drenched close-up of a young blonde woman in oversized tortoiseshell sunglasses, face turned in profile against green foliage — fine art portrait photography by Peter B Chase' },
-          { src: 'Continental Drift/15.JPG', alt: 'Father and two children ride a blue Vespa through a narrow Sicilian alley, warm and candid — fine art travel photography by Peter B Chase' },
-          { src: 'Continental Drift/30.JPG', alt: 'Silver-haired man in a tan coat smokes a cigar in profile against a weathered terracotta wall and aged green door in Venice — fine art portrait photography by Peter B Chase' },
-          { src: 'Continental Drift/33.JPG', alt: 'Grinning bald man stands beside hanging carcasses at a bustling open-air meat market in Palermo, Sicily — fine art documentary photography by Peter B Chase' },
-          { src: 'Continental Drift/35.jpg', alt: 'Young woman in white dress gazes from a marble balcony over a formal French Riviera garden toward the sea, Villa Ephrussi de Rothschild — fine art travel photography by Peter B Chase' },
-          { type: 'text', content: 'The Little Man\n\nYou said you wished you wouldn\'t think\nthe same thoughts over and over\nand I agreed\n\nI too longed to silence\nthe homunculus trapped inside my head\nlooking disapprovingly out\nthrough the sockets of my skull\n\nI swept those twin beams over and over\nbut they were not cameras, not portals\n\njust hopelessly tiny filters\nthrough which not even Plato\'s shadows\ncould pass' },
-          { src: 'Continental Drift/40.jpg', alt: 'Two women gesticulate animatedly at a Paris café terrace, a small dog in a knit sweater seated between them — fine art street photography by Peter B Chase' },
-          { src: 'Continental Drift/50.JPG', alt: 'Black and white: two young women rest on ornate iron steps in Paris, one in a fur coat holding a drink, the other scrolling her phone — fine art street photography by Peter B Chase' },
-          { src: 'Continental Drift/60.JPG', alt: 'Man in a bright orange beanie and denim jacket leans on a graffiti wall checking his phone on a sun-drenched Palermo street corner — fine art street photography by Peter B Chase' },
-          { src: 'Continental Drift/65.JPG', alt: 'Black and white: five young men share an animated late-night conversation around a dim table strewn with espresso cups in Italy — fine art documentary photography by Peter B Chase' },
-          { src: 'Continental Drift/67.jpg', alt: 'Minimalist black and white elevated view of a beach fitness area with gymnastic bars and scattered figures on pale white sand — fine art travel photography by Peter B Chase' },
-          { src: 'War of Words and Images/20230325-P1011317-Edit.jpg', alt: 'Wide-eyed street accordionist with white mustache stares into the camera while playing his white accordion on an Italian street — fine art portrait photography by Peter B Chase' },
-          { src: 'Continental Drift/70.JPG', alt: 'Black and white close-up of a gray cat crouched on stone steps under ornate wrought-iron railings, mouth open in a defiant hiss — fine art travel photography by Peter B Chase' },
+          { src: 'Continental Drift/1.jpg', alt: 'Smiling woman in orange jacket and wide-brimmed sun hat rides a vintage Ape tuk-tuk through a sunlit Italian piazza — fine art portrait photography by Peter B Chase' },
+
+          { src: 'Continental Drift/3.jpg', alt: 'Father and two children ride a blue Vespa through a narrow Sicilian alley, warm and candid — fine art travel photography by Peter B Chase' },
+          { src: 'Continental Drift/4.jpg', alt: 'Silver-haired man in a tan coat smokes a cigar in profile against a weathered terracotta wall and aged green door in Venice — fine art portrait photography by Peter B Chase' },
+          { src: 'Continental Drift/5.jpg', alt: 'Grinning bald man stands beside hanging carcasses at a bustling open-air meat market in Palermo, Sicily — fine art documentary photography by Peter B Chase' },
+          { src: 'Continental Drift/6.jpg', alt: 'Young woman in white dress gazes from a marble balcony over a formal French Riviera garden toward the sea, Villa Ephrussi de Rothschild — fine art travel photography by Peter B Chase' },
+          { type: 'text', title: 'The Little Man', content: 'You said you wished you wouldn\'t think\nthe same thoughts over and over\nand I agreed  \n\nI\'ve longed to silence\nthe homunculus trapped inside my head \nscowling\nthrough the sockets of my skull\n\nWe sweep those twin beams over and over\nbut they are not windows, not portals \njust silted filters' },
+          { src: 'Continental Drift/7.jpg', alt: 'Two women gesticulate animatedly at a Paris café terrace, a small dog in a knit sweater seated between them — fine art street photography by Peter B Chase' },
+          { src: 'Continental Drift/8.jpg', alt: 'Black and white: two young women rest on ornate iron steps in Paris, one in a fur coat holding a drink, the other scrolling her phone — fine art street photography by Peter B Chase' },
+          { src: 'Continental Drift/9.jpg', alt: 'Man in a bright orange beanie and denim jacket leans on a graffiti wall checking his phone on a sun-drenched Palermo street corner — fine art street photography by Peter B Chase' },
+          { src: 'Continental Drift/10.jpg', alt: 'Black and white: five young men share an animated late-night conversation around a dim table strewn with espresso cups in Italy — fine art documentary photography by Peter B Chase' },
+          { type: 'text', title: 'Han Shan', content: 'Obsidian cold\nsubmerging the mountains \nreds surrendering \nto the rhythm of crickets  \n\nA nucleus of lights \ngrowing in the valley\na lifetime below\n\nDid I care about their stories\nDid they look up at the mountain \nsee my tiny campfire\nor care\n\nA jet arced mute\nDid anyone look down\nsee a point of light \nin a fold of mountains\nand wonder\n\nlaughing uncontrollably\nI quenched my little fire \nunder the stars' },
+          { src: 'Continental Drift/11.jpg', alt: 'Minimalist black and white elevated view of a beach fitness area with gymnastic bars and scattered figures on pale white sand — fine art travel photography by Peter B Chase' },
+          { src: 'Continental Drift/12.jpg', alt: 'Wide-eyed street accordionist with white mustache stares into the camera while playing his white accordion on an Italian street — fine art portrait photography by Peter B Chase' },
+          { src: 'Continental Drift/13.jpg', alt: 'Black and white close-up of a gray cat crouched on stone steps under ornate wrought-iron railings, mouth open in a defiant hiss — fine art travel photography by Peter B Chase' },
         ],
-        light: true,
+        gray: true,
         fade:  false,
         fullDisplay: true,
         noSort: true,
@@ -433,7 +437,7 @@
     function isTextSlide(s) { return s && typeof s === 'object' && s.type === 'text'; }
     function slideUrl(s)  { return encodeURI(typeof s === 'string' ? s : s.src); }
     function slideAlt(s, mode) { return (typeof s === 'object' && s.alt) ? s.alt : (mode.seoDescription || `${mode.name} — Peter B Chase`); }
-    function renderTextSlide(s) { galTextEl.innerHTML = `<div class="poem-inner">${s.content.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div>`; }
+    function renderTextSlide(s) { const t = s.title ? '<p class="poem-inner-title">' + s.title + '</p>' : ''; galTextEl.innerHTML = `<div class="poem-inner">${t}${s.content.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div>`; }
 
     function updateGalArrows() {
       const isFirst = galIndex === 0, isLast = galIndex === galImages.length - 1;
@@ -477,8 +481,8 @@
         const dur = galMode.fadeOpenDuration || '';
         if (firstIsText) {
           renderTextSlide(galImages[galIndex]); void galTextEl.offsetWidth;
-          galTextEl.style.transition = dur ? `opacity ${dur} ease` : '';
-          requestAnimationFrame(() => requestAnimationFrame(() => { galTextEl.style.opacity = '1'; galTextEl.style.pointerEvents = 'auto'; if (dur) setTimeout(() => { galTextEl.style.transition = ''; }, parseFloat(dur) * 1000); }));
+          galTextEl.style.transition = 'opacity 500ms cubic-bezier(0.45,0,0.55,1)';
+          requestAnimationFrame(() => requestAnimationFrame(() => { galTextEl.style.opacity = '1'; galTextEl.style.pointerEvents = 'auto'; setTimeout(() => { galTextEl.style.transition = ''; }, 550); }));
         } else {
           const doFadeIn = (img) => { galImg.style.transition = 'none'; galImg.src = img.src; galImg.alt = galMode.seoDescription || `${galMode.name} — Peter B Chase`; void galImg.offsetWidth; galImg.style.transition = dur ? `opacity ${dur} ease` : ''; requestAnimationFrame(() => requestAnimationFrame(() => { galImg.style.opacity = '1'; galImg.style.pointerEvents = ''; if (dur) setTimeout(() => { galImg.style.transition = ''; }, parseFloat(dur) * 1000); })); };
           const loader = new Image();
@@ -488,7 +492,8 @@
       } else {
         if (firstIsText) {
           renderTextSlide(galImages[galIndex]); galSection.classList.add('open'); galSection.removeAttribute('aria-hidden');
-          requestAnimationFrame(() => requestAnimationFrame(() => { galTextEl.style.opacity = '1'; galTextEl.style.pointerEvents = 'auto'; updateGalArrows(); }));
+          galTextEl.style.transition = 'opacity 500ms cubic-bezier(0.45,0,0.55,1)';
+          requestAnimationFrame(() => requestAnimationFrame(() => { galTextEl.style.opacity = '1'; galTextEl.style.pointerEvents = 'auto'; updateGalArrows(); setTimeout(() => { galTextEl.style.transition = ''; }, 550); }));
         } else {
           const loader = new Image();
           loader.onload = () => { galImg.src = loader.src; galImg.alt = slideAlt(galImages[galIndex], galMode); galSection.classList.add('open'); galSection.removeAttribute('aria-hidden'); requestAnimationFrame(() => requestAnimationFrame(() => { galImg.style.opacity = '1'; galImg.style.pointerEvents = ''; updateGalArrows(); })); };
@@ -511,8 +516,8 @@
         setTimeout(() => {
           galIndex = next;
           if (toText) {
-            renderTextSlide(galImages[next]); galTextEl.style.transition = `opacity ${fadeDur}ms ease`;
-            requestAnimationFrame(() => requestAnimationFrame(() => { galTextEl.style.opacity = '1'; galTextEl.style.pointerEvents = 'auto'; setTimeout(() => { galTextEl.style.transition = ''; galDone(); }, fadeDur + 50); }));
+            renderTextSlide(galImages[next]); galTextEl.style.transition = 'opacity 500ms cubic-bezier(0.45,0,0.55,1)';
+            requestAnimationFrame(() => requestAnimationFrame(() => { galTextEl.style.opacity = '1'; galTextEl.style.pointerEvents = 'auto'; setTimeout(() => { galTextEl.style.transition = ''; galDone(); }, 550); }));
           } else {
             galImg.style.transition = 'none'; galImg.src = slideUrl(galImages[next]); galImg.alt = slideAlt(galImages[next], galMode);
             const fadeIn = () => { requestAnimationFrame(() => requestAnimationFrame(() => { galImg.style.transition = `opacity ${fadeDur}ms ease`; galImg.style.opacity = '1'; galImg.style.pointerEvents = ''; setTimeout(() => { galImg.style.transition = ''; galDone(); }, fadeDur + 50); })); };
@@ -521,7 +526,7 @@
         }, fadeDur + 50);
       } else {
         galBusy = true; galIndex = next; localStorage.setItem('gallery-pos-' + galKey, galIndex);
-        if (toText) { galImg.style.opacity = '0'; galImg.style.pointerEvents = 'none'; renderTextSlide(galImages[next]); galTextEl.style.opacity = '1'; galTextEl.style.pointerEvents = 'auto'; galDone(); }
+        if (toText) { galImg.style.opacity = '0'; galImg.style.pointerEvents = 'none'; renderTextSlide(galImages[next]); galTextEl.style.transition = 'opacity 500ms cubic-bezier(0.45,0,0.55,1)'; void galTextEl.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { galTextEl.style.opacity = '1'; galTextEl.style.pointerEvents = 'auto'; setTimeout(() => { galTextEl.style.transition = ''; galDone(); }, 550); })); }
         else {
           galTextEl.style.opacity = '0'; galTextEl.style.pointerEvents = 'none';
           const loader = new Image();
@@ -532,6 +537,12 @@
     }
 
     galCloseBtn.addEventListener('click', galCloseAndClear);
+    document.getElementById('gallery-wander').addEventListener('click', () => {
+      const slugs = ['sotto-voce','continental-drift','unintelligent-design','solitaire','elegy','fin-del-mundo','still-lives','light-and-language','elation','adagio','sierra'];
+      const current = window.location.pathname.split('/').filter(Boolean)[0] || '';
+      const others = slugs.filter(s => s !== current);
+      window.location.href = '/' + others[Math.floor(Math.random() * others.length)] + '/';
+    });
     galBookmarkCloseBtn.addEventListener('click', () => { localStorage.setItem('gallery-pos-' + galKey, galIndex); galClose(); });
     galPrevBtn.addEventListener('click', () => galGoTo(galIndex - 1));
     galNextBtn.addEventListener('click', () => galGoTo(galIndex + 1));
