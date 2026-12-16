@@ -2170,6 +2170,7 @@
     function renderTextSlide(s) {
       const t = s.title ? '<p class="poem-inner-title">' + s.title + '</p>' : '';
       galTextEl.innerHTML = `<div class="poem-inner">${t}${s.content.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+      galTextEl.scrollTop = 0;
     }
 
     function updateGalArrows() {
@@ -2471,6 +2472,7 @@
         if (dx < 0) galGoTo(galIndex + 1);
         else galGoTo(galIndex - 1);
       } else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) {
+        if (galTextEl.scrollTop > 0) return;
         galCloseAndClear();
         galleriesPanelOpenInstant();
       }
