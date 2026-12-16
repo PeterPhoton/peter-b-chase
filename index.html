@@ -637,33 +637,8 @@
       transition: opacity 0.3s ease;
     }
 
-    #mobile-nav a:hover,
-    .mobile-galleries-btn:hover { opacity: 0.4; }
+    #mobile-nav a:hover { opacity: 0.4; }
 
-    .mobile-nav-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.2rem;
-    }
-
-    #mobile-galleries-sub {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.8rem;
-      overflow: hidden;
-      max-height: 0;
-      transition: max-height 0.4s ease;
-    }
-
-    #mobile-galleries-sub.open { max-height: 35rem; }
-
-    #mobile-galleries-sub a {
-      font-size: clamp(0.60rem, 3vw, 0.72rem);
-      letter-spacing: 0.28em;
-      opacity: 0.65;
-    }
 
     .mobile-lang {
       display: flex;
@@ -1355,6 +1330,18 @@
     .gallery-card:nth-child(10) { margin-top: 5vw; }
     .gallery-card:nth-child(11) { margin-top: 1.5vw; }
 
+    @media (max-width: 800px) {
+      #galleries-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: clamp(1.5rem, 4vw, 3rem);
+        row-gap: clamp(2.5rem, 6vw, 4rem);
+        padding: 0 clamp(1.5rem, 5vw, 3rem) clamp(3rem, 8vh, 5rem);
+      }
+      .gallery-card:nth-child(n) { margin-top: 0; }
+      .gallery-card:nth-child(odd)  { margin-top: 0; }
+      .gallery-card:nth-child(even) { margin-top: 4vw; }
+    }
+
     /* Light mode overrides */
     #gallery.light               { background: #f7f5f0; }
     #gallery.light .gal-arrow    { color: rgba(25, 22, 15, 0.75); }
@@ -1719,22 +1706,7 @@
       </svg>
     </button>
     <div id="mobile-nav">
-      <div class="mobile-nav-group">
-        <button class="mobile-galleries-btn" data-i18n="nav_galleries">Galleries</button>
-        <div id="mobile-galleries-sub">
-          <a href="#sierra" data-i18n="gallery_sierra">Sierra</a>
-          <a href="#light-and-language" data-i18n="gallery_dreams">Dreams and Memories</a>
-          <a href="#adagio" data-i18n="gallery_adagio">Adagio</a>
-          <a href="#sotto-voce" data-i18n="gallery_sotto">Sotto Voce</a>
-          <a href="#fin-del-mundo" data-i18n="gallery_fin">Fin del Mundo</a>
-          <a href="#solitaire" data-i18n="gallery_solitaire">Desert Solitaire</a>
-          <a href="#elation" data-i18n="gallery_elation">Elation</a>
-          <a href="#continental-drift" data-i18n="gallery_continental">Continental Drift</a>
-          <a href="#elegy" data-i18n="gallery_elegy">Elegy</a>
-          <a href="#still-lives" data-i18n="gallery_lives">Still Lives</a>
-          <a href="#unintelligent-design" data-i18n="gallery_unintelligent">Unintelligent Design</a>
-        </div>
-      </div>
+      <a href="#galleries" data-i18n="nav_galleries">Galleries</a>
       <a href="#why" data-i18n="nav_why">Why</a>
       <a href="#art" data-i18n="nav_art">But Is It Art?</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
@@ -2826,9 +2798,6 @@
       a.addEventListener('click', mobileMenuClose);
     });
 
-    const mobileGalBtn = document.querySelector('.mobile-galleries-btn');
-    const mobileGalSub = document.getElementById('mobile-galleries-sub');
-    if (mobileGalBtn && mobileGalSub) mobileGalBtn.addEventListener('click', () => mobileGalSub.classList.toggle('open'));
 
 
     document.querySelectorAll('.mobile-lang-opt').forEach(btn => {
