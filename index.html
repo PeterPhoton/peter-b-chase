@@ -621,8 +621,7 @@
       width: 100%;
     }
 
-    #mobile-nav a,
-    .mobile-galleries-btn {
+    #mobile-nav a {
       font-family: 'Raleway', sans-serif;
       font-weight: 400;
       font-size: clamp(0.78rem, 4vw, 1rem);
@@ -763,7 +762,7 @@
 
     .contact-field input:focus,
     .contact-field textarea:focus {
-      border-bottom-color: rgba(25, 22, 15, 0.7);
+      border-bottom-color: rgba(255, 255, 255, 0.60);
     }
 
     .contact-field textarea { min-height: 7rem; }
@@ -793,7 +792,7 @@
       font-weight: 300;
       font-size: clamp(0.62rem, 0.8vw, 0.75rem);
       letter-spacing: 0.08em;
-      color: rgba(25, 22, 15, 0.6);
+      color: rgba(255, 255, 255, 0.65);
     }
 
     #contact-status:empty,
@@ -1469,7 +1468,7 @@
       #contact-submit { font-size: clamp(1.1rem, 1.36vw, 1.28rem); }
 
       /* Mobile nav and language switcher */
-      #mobile-nav a, .mobile-galleries-btn { font-size: clamp(1.56rem, 8vw, 2rem); }
+      #mobile-nav a { font-size: clamp(1.56rem, 8vw, 2rem); }
       .mobile-lang-opt { font-size: clamp(1.2rem, 6vw, 1.4rem); }
 
       /* Gallery viewer: hide overlaid buttons, keep only arrows */
@@ -1947,6 +1946,7 @@
       },
       'continental-drift': {
         name: 'Continental Drift',
+        i18nKey: 'gallery_continental',
         seoDescription: 'Eclectic and idiosyncratic portraits of modern Europeans — fine art photography by Peter B Chase',
         images: [
           { src: 'Continental Drift/1.jpg', alt: 'Smiling woman in orange jacket and wide-brimmed sun hat rides a vintage Ape tuk-tuk through a sunlit Italian piazza — fine art portrait photography by Peter B Chase' },
@@ -1972,6 +1972,7 @@
       },
       'unintelligent-design': {
         name: 'Unintelligent Design',
+        i18nKey: 'gallery_unintelligent',
         seoDescription: 'Humorous and absurd images — documentary surrealism by Peter B Chase',
         images: [
           { src: 'Unintelligent Design/1.jpg', alt: 'A person wearing a realistic horse-head mask earnestly plays a red Hohner accordion on a European city street — fine art documentary photography by Peter B Chase' },
@@ -1987,6 +1988,7 @@
       },
       'solitaire': {
         name: 'Desert Solitaire',
+        i18nKey: 'gallery_solitaire',
         seoDescription: 'Secret southwestern American landscapes — fine art photography by Peter B Chase',
         images: [
           { src: 'Desert Solitaire/1.jpg', alt: 'Black and white close-up of eroded mineral formations at Zabriskie Point, undulating ridges of ancient lakebed creating abstract geological patterns, Death Valley National Park, California — fine art landscape photography by Peter B Chase' },
@@ -2017,6 +2019,7 @@
       },
       'elegy': {
         name: 'Elegy',
+        i18nKey: 'gallery_elegy',
         seoDescription: 'Poetic images of a fading Europe — fine art photography by Peter B Chase',
         images: [
           { src: 'Elegy/1.jpg', alt: 'Black-and-white interior of an ancient stone-vaulted church, a single bright window glowing beneath layered arches, Europe — fine art travel photography by Peter B Chase' },
@@ -2054,6 +2057,7 @@
       },
       'still-lives': {
         name: 'Still Lives',
+        i18nKey: 'gallery_lives',
         seoDescription: 'Random perfection — found still life images by Peter B Chase',
         images: [
           { src: 'Still Lives/1.jpg', alt: 'Dark water seeping through white snow in organic ink-blot shapes, minimalist color composition evoking winter stillness — fine art still life photography by Peter B Chase' },
@@ -2074,6 +2078,7 @@
       },
       'light-and-language': {
         name: 'Dreams and Memories',
+        i18nKey: 'gallery_dreams',
         seoDescription: 'Photolyric work — merging verse and imagery into a new third form — by Peter B Chase',
         images: [
           { src: 'War of Words and Images/1.jpg', alt: 'Color photograph of a blurred hand passing over an aged pastel portrait of a young boy behind spotted glass, the living gesture obscuring the painted face — fine art photography by Peter B Chase' },
@@ -2095,6 +2100,7 @@
       },
       'elation': {
         name: 'Elation',
+        i18nKey: 'gallery_elation',
         seoDescription: 'Joyful motion landscapes — fine art photography by Peter B Chase',
         images: [
           { src: 'Elation/1.jpg', alt: 'Sweeping panorama of Zion Canyon\'s red sandstone walls and green valley floor under vivid blue sky with wispy cirrus clouds, Zion National Park, Utah — fine art landscape photography by Peter B Chase' },
@@ -2114,6 +2120,7 @@
       },
       'adagio': {
         name: 'Adagio',
+        i18nKey: 'gallery_adagio',
         seoDescription: 'Evocative high end Mediterranean travel photography — by Peter B Chase',
         images: [
           { src: 'Adagio/1.jpg', alt: 'A woman in a long flowing teal dress walks up a slope of white volcanic rock in warm golden light, Sarakiniko, Milos, Greece — fine art travel photography by Peter B Chase' },
@@ -2741,7 +2748,7 @@
     // Language / i18n ───────────────────────────────────
     const translations = {
       en: {
-        nav_galleries: 'Galleries', nav_why: 'Why', nav_notes: 'Notes', nav_art: 'But Is It Art?', nav_contact: 'Contact',
+        nav_galleries: 'Galleries', nav_why: 'Why', nav_art: 'But Is It Art?', nav_contact: 'Contact',
         close: '← Close',
         contact_intro: 'Thoughtful communication is highly appreciated. Flaming or ignorant ranting will be banished to the 4th circle of hell where it belongs.',
         contact_name: 'Name', contact_email: 'Email', contact_message: 'Message', contact_send: 'Send',
@@ -2751,7 +2758,7 @@
         art_html: `<p>Peter B. Chase's poems have a fondness for life's physical and emotional flotsam: cardboard boxes, old sweaters, an elevator, a baby grand piano, a spinning wheel, a skull thrown from a balcony. Chase trusts the reader and almost never announces the significance of these objects, but lets the metaphorical weight accumulate as the highly personal verse unfolds.</p><p>His photographer's instinct, he says, is to put “little brackets” around things, and it is his poet's instinct too. Whether the brackets close around a galaxy seen from a mountaintop, a childhood memory or a naked mannequin in an alley, his compulsion is to shatter indifference and reveal the unseen.</p><p>Initially it all seems a bit of a dog's breakfast, but when you look a little deeper surprises surface: the stillness of a Shan shui painting, the unflinching directness of a Diane Arbus, or even, in his very best landscapes, the sweep of a Sebastião Salgado — all refracted through the vision of a guy who's been at it since the 1970s, and still hasn't decided what he wants to be when he grows up.</p><p>This melding of Light and Language — poetry and photography — does not come with a familiar formula. We cannot say the images illustrate the poetry or that the poetry is an explanation of the pictures. Seemingly random juxtapositions create unresolved tension that entices the viewer to envision the connection between the two — the results can be singular.</p><p>The gallery Dreams and Memories begins with this short but highly evocative poem.</p><p style="font-style:italic;padding-left:2em;">Boxes<br>I carried cardboard boxes filled with books, pots and pans, and clothes,<br>up the stairs to my new apartment<br>I counted each of the twenty four steps<br>One for each year it had been, since I last lived alone</p><p>It's followed by a photograph of a sketch of a young boy, staring directly at the viewer. However it appears decayed and is falling out of its frame. The face is partially obscured by an adult hand that seems to be waving the viewer away, yet the direct gaze of the boy penetrates effortlessly. The result is unsettling but strangely poignant.</p><p>Mr. Chase calls it "Documentary Surrealism," which is either an authentic aesthetic philosophy or a very clever way of saying "I make it up as I go." Possibly both?</p><p>Mr. Chase studied art and photography properly, at actual universities, so there's concept and technique under the chaos. But his real education has been in the decades since, traveling the world, only occasionally second guessing his choice to carry a pack heavy with camera gear. He now lives in Virginia with his remarkable girlfriend and a zero-pet policy.</p><p>So is it art? Pity, but you'll have to decide. Peter's just going to keep making the pictures either way.</p>`,
       },
       de: {
-        nav_galleries: 'Galerien', nav_why: 'Warum', nav_notes: 'Notizen', nav_art: 'Aber ist es Kunst?', nav_contact: 'Kontakt',
+        nav_galleries: 'Galerien', nav_why: 'Warum', nav_art: 'Aber ist es Kunst?', nav_contact: 'Kontakt',
         close: '← Schließen',
         contact_intro: 'Durchdachte Kommunikation wird sehr geschätzt. Flammendes oder ignorantes Schimpfen wird in den 4. Höllenkreis verbannt, wo es hingehört.',
         contact_name: 'Name', contact_email: 'E-Mail', contact_message: 'Nachricht', contact_send: 'Senden',
@@ -2761,7 +2768,7 @@
         art_html: `<p>Diese Fotografien sind sowohl Improvisationen als auch Kompositionen. Sie erfassen die Dramatik von Landschaften und spontane urbane Momente mit der Unmittelbarkeit der Dokumentarfotografie und schöpfen dabei aus Traditionen, die von chinesischen Shanshui-Tuschemalerei-Landschaften bis zu den Werken von Diane Arbus und Sebastião Salgado reichen. Mr. Chase bezeichnet seinen Ansatz als „Dokumentarischer Surrealismus".</p><p>Mr. Chase macht seit den 1970er Jahren Bilder. Er studierte Kunst und Fotografie an der Universität und verbringt nun einen Großteil seiner Zeit damit, die Welt zu bereisen und die Fotografie zu nutzen, um so viel Staunen wie möglich zu erleben.</p><p>Mr. Chase lebt derzeit in Virginia mit seiner bemerkenswerten Freundin — und absolut ohne Haustiere.</p>`,
       },
       es: {
-        nav_galleries: 'Galerías', nav_why: 'Por Qué', nav_notes: 'Notas', nav_art: '¿Pero es Arte?', nav_contact: 'Contacto',
+        nav_galleries: 'Galerías', nav_why: 'Por Qué', nav_art: '¿Pero es Arte?', nav_contact: 'Contacto',
         close: '← Cerrar',
         contact_intro: 'La comunicación reflexiva es muy apreciada. Los insultos o las diatribas ignorantes serán desterrados al 4.° círculo del infierno, donde pertenecen.',
         contact_name: 'Nombre', contact_email: 'Correo', contact_message: 'Mensaje', contact_send: 'Enviar',
@@ -2771,7 +2778,7 @@
         art_html: `<p>Estas fotografías son tanto improvisaciones como composiciones. Capturan el drama de los paisajes y los momentos urbanos espontáneos con la inmediatez de la fotografía documental, al tiempo que se nutren de tradiciones que van desde las paisajes chinos de tinta Shanshui hasta el trabajo de Diane Arbus y Sebastião Salgado. El señor Chase denomina su enfoque «Surrealismo Documental».</p><p>El señor Chase lleva haciendo imágenes desde los años 70. Estudió arte y fotografía en la universidad y ahora dedica gran parte de su tiempo a viajar por el mundo, utilizando la fotografía para experimentar todo el asombro posible.</p><p>El señor Chase vive actualmente en Virginia con su extraordinaria novia — y sin mascotas en absoluto.</p>`,
       },
       fr: {
-        nav_galleries: 'Galeries', nav_why: 'Pourquoi', nav_notes: 'Notes', nav_art: "Mais est-ce de l'Art ?", nav_contact: 'Contact',
+        nav_galleries: 'Galeries', nav_why: 'Pourquoi', nav_art: "Mais est-ce de l'Art ?", nav_contact: 'Contact',
         close: '← Fermer',
         contact_intro: "La communication réfléchie est très appréciée. Les insultes ou les diatribes ignorantes seront bannies au 4e cercle de l'enfer, où elles méritent d'être.",
         contact_name: 'Nom', contact_email: 'E-mail', contact_message: 'Message', contact_send: 'Envoyer',
@@ -2781,7 +2788,7 @@
         art_html: `<p>Ces photographies sont à la fois des improvisations et des compositions. Elles capturent le drame des paysages et des moments urbains spontanés avec l'immédiateté de la photographie documentaire, tout en puisant dans des traditions allant des paysages chinois à l'encre Shanshui aux œuvres de Diane Arbus et Sebastião Salgado. M. Chase désigne son approche comme le « Surréalisme Documentaire ».</p><p>M. Chase fait des images depuis les années 1970. Il a étudié l'art et la photographie à l'université et passe maintenant une grande partie de son temps à voyager à travers le monde, utilisant la photographie pour vivre autant d'émerveillement que possible.</p><p>M. Chase vit actuellement en Virginie avec sa remarquable compagne — et absolument aucun animal de compagnie.</p>`,
       },
       zh: {
-        nav_galleries: '画廊', nav_why: '为何', nav_notes: '笔记', nav_art: '这是艺术吗？', nav_contact: '联系',
+        nav_galleries: '画廊', nav_why: '为何', nav_art: '这是艺术吗？', nav_contact: '联系',
         close: '← 关闭',
         contact_intro: '欢迎深思熟虑的交流。无礼或无知的谩骂将被打入地狱第四层，那是它们应得的归宿。',
         contact_name: '姓名', contact_email: '电子邮件', contact_message: '留言', contact_send: '发送',
