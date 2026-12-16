@@ -2472,6 +2472,7 @@
         else galGoTo(galIndex - 1);
       } else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) {
         galCloseAndClear();
+        galleriesPanelOpenInstant();
       }
     }, { passive: true });
 
