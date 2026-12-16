@@ -2472,7 +2472,7 @@
         if (dx < 0) galGoTo(galIndex + 1);
         else galGoTo(galIndex - 1);
       } else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) {
-        if (galTextEl.scrollTop > 0) return;
+        if (isTextSlide(galImages[galIndex])) return;
         galCloseAndClear();
         galleriesPanelOpenInstant();
       }
