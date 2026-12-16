@@ -1334,12 +1334,18 @@
       #galleries-grid {
         grid-template-columns: repeat(2, 1fr);
         column-gap: clamp(1.5rem, 4vw, 3rem);
-        row-gap: clamp(2.5rem, 6vw, 4rem);
+        row-gap: clamp(3.5rem, 8vw, 5rem);
         padding: 0 clamp(1.5rem, 5vw, 3rem) clamp(3rem, 8vh, 5rem);
       }
       .gallery-card:nth-child(n) { margin-top: 0; }
       .gallery-card:nth-child(odd)  { margin-top: 0; }
       .gallery-card:nth-child(even) { margin-top: 4vw; }
+      .gallery-card-img-wrap {
+        box-shadow:
+          0 0 0 3px rgba(190, 180, 160, 0.60),
+          0 0 6px 3px rgba(80, 70, 60, 0.50),
+          0 0 14px 7px rgba(0, 0, 0, 0.90);
+      }
     }
 
     /* Light mode overrides */
@@ -1441,9 +1447,33 @@
     .poem-inner p { margin: 0; }
     .poem-inner p + p { margin-top: 1.2em; }
     @media (max-width: 899px) {
-      #gallery-text { padding: 4rem 3.5rem 2rem; font-size: clamp(0.75rem, 3vw, 0.9rem); line-height: 1.6; }
+      #gallery-text { padding: 4rem 3.5rem 2rem; font-size: clamp(1.5rem, 6vw, 1.8rem); line-height: 1.6; }
       .poem-inner { width: 100%; }
       .poem-inner p + p { margin-top: 0.8em; }
+    }
+
+    /* ─── Mobile font scaling (100% increase) ─────────────── */
+    @media (max-width: 899px) {
+      /* Landing slideshow poems */
+      .poem-slide-inner { font-size: clamp(1.66rem, 3.3vw, 2.5rem); }
+
+      /* Exhibits grid labels */
+      .gallery-card-name { font-size: clamp(1.3rem, 2.2vw, 1.9rem); }
+
+      /* Content panels */
+      #why-text, #notes-text, #art-text { font-size: clamp(1.56rem, 2.1vw, 1.96rem); }
+      #contact-inner p { font-size: clamp(1.56rem, 2.1vw, 1.96rem); }
+      .contact-field label { font-size: clamp(1.1rem, 1.36vw, 1.28rem); }
+      .contact-field input, .contact-field textarea { font-size: clamp(1.56rem, 2vw, 1.84rem); }
+      #contact-submit { font-size: clamp(1.1rem, 1.36vw, 1.28rem); }
+
+      /* Mobile nav and language switcher */
+      #mobile-nav a, .mobile-galleries-btn { font-size: clamp(1.56rem, 8vw, 2rem); }
+      .mobile-lang-opt { font-size: clamp(1.2rem, 6vw, 1.4rem); }
+
+      /* Gallery viewer: hide overlaid buttons, keep only arrows */
+      #gallery-close-group { display: none; }
+      #gal-name { display: none; }
     }
   </style>
 </head>
@@ -2440,6 +2470,8 @@
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
         if (dx < 0) galGoTo(galIndex + 1);
         else galGoTo(galIndex - 1);
+      } else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) {
+        galCloseAndClear();
       }
     }, { passive: true });
 
