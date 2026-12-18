@@ -126,7 +126,7 @@
       {
         "@type": "CreativeWork", "genre": "Poetry", "name": "Whiskey",
         "author": {"@id": "https://peterbchase.com/#peter"},
-        "text": "The bitter crust of rock ground to dust under my boots as I finally emerged into the wind. Alone shivering I pulled the coarse wool sweater from the orange rucksack over my head smelling whiskey and campfire smoke and a hundred other trips without you. You were older you should have helped me find trails through the canyon. But I had to search for you at the back of the old cemetery my grief washing the dust off your stone."
+        "text": "The bitter crust of rock ground to dust under my boots as I finally emerged into the wind. Alone shivering I pulled the coarse wool sweater from the orange rucksack over my head smelling whiskey and campfire smoke and so many other trips without you. You were older, you should have helped me find trails through the canyon. But I had to search for you at the back of the old cemetery, my fingers smearing the dust on your stone."
       },
       {
         "@type": "CreativeWork", "genre": "Poetry", "name": "The Little Man",
@@ -1214,7 +1214,8 @@
     }
 
     #galleries-ticker-wrap {
-      overflow: hidden;
+      display: flex;
+      justify-content: center;
       background: #000;
       margin-top: 0.1rem;
       margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
@@ -1226,16 +1227,54 @@
       white-space: nowrap;
       font-family: 'Raleway', sans-serif;
       font-weight: 300;
-      font-size: clamp(0.65rem, 1.1vw, 0.95rem);
+      font-size: clamp(0.78rem, 1.32vw, 1.14rem);
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.85);
-      animation: ticker-scroll 24s ease-out forwards;
+      animation: ticker-scroll 9s ease-in-out forwards;
     }
 
     @keyframes ticker-scroll {
-      from { transform: translateX(-60vw); }
-      to   { transform: translateX(calc(50vw - 50%)); }
+      0% {
+        opacity: 0;
+        color: rgba(255,255,255,0);
+        text-shadow: none;
+        transform: scale(1);
+      }
+      35% {
+        opacity: 1;
+        color: rgba(255,255,255,1);
+        text-shadow:
+          0 0 1px rgba(255,255,255,1),
+          0 0 6px rgba(255,255,255,1),
+          0 0 14px rgba(255,255,255,0.95),
+          0 0 28px rgba(255,255,255,0.8),
+          0 0 55px rgba(255,255,255,0.55),
+          0 0 90px rgba(255,255,255,0.3),
+          0 0 130px rgba(255,255,255,0.12);
+        transform: scale(1.05);
+        animation-timing-function: ease-in-out;
+      }
+      65% {
+        opacity: 1;
+        color: rgba(255,255,255,1);
+        text-shadow:
+          0 0 1px rgba(255,255,255,1),
+          0 0 6px rgba(255,255,255,1),
+          0 0 14px rgba(255,255,255,0.95),
+          0 0 28px rgba(255,255,255,0.8),
+          0 0 55px rgba(255,255,255,0.55),
+          0 0 90px rgba(255,255,255,0.3),
+          0 0 130px rgba(255,255,255,0.12);
+        transform: scale(1.05);
+        animation-timing-function: ease-in-out;
+      }
+      100% {
+        opacity: 0.85;
+        color: rgba(255,255,255,0.85);
+        text-shadow: none;
+        transform: scale(1);
+      }
     }
 
     #galleries-close:hover { color: rgba(255, 255, 255, 1.0); }
@@ -1924,17 +1963,17 @@
         gray:            true,
         seoDescription: 'Quiet, powerful landscapes from around the world — fine art photography by Peter B Chase',
         images: [
+          { type: 'text', title: 'Breathing', content: 'I woke this morning and listened to you breathing\nin darkness of graphite in stillness near silence\na sparrow sang\nin faith the sun would rise again\nas you would love me through another day' },
           { src: 'Sotto Voce/1.jpg', alt: 'Misty forested mountain slopes with evergreen trees vanishing into thick cloud, cool greens and grays creating a hushed, atmospheric mood — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/2.jpg', alt: 'Dramatic layered green ridgelines of tropical mountains piercing low golden clouds above a hidden waterfall, Kauai, Hawaii — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/3.jpg', alt: 'Sweeping panorama of snow-capped alpine peaks and sheer cliffs under electric blue skies with billowing clouds, European Alps — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/4.jpg', alt: 'The iconic Tre Cime di Lavaredo rock spires rising through swirling mist under brooding blue-gray skies, Dolomites, Italy — fine art landscape photography by Peter B Chase' },
+          { type: 'text', title: 'Whiskey', content: 'The bitter crust of rock ground to dust under my boots\nas I finally emerged into the wind\n\nAlone shivering\nI pulled the coarse wool sweater from the orange rucksack\nover my head\nsmelling whiskey and campfire smoke\nand so many other trips without you\n\nYou were older, you should have helped me\nfind trails through the canyon\n\nBut I had to search for you\nat the back of the old cemetery\nmy fingers smearing \nthe dust on your stone' },
           { src: 'Sotto Voce/5.jpg', alt: 'Lone silhouetted figure stands on a rocky summit above a vast glowing sea of clouds at dusk, Picos de Europa, northern Spain — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/6.jpg', alt: 'Black-and-white panorama of a vast glacier flanked by jagged dark peaks under storm clouds, Mont Blanc massif, France — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/7.jpg', alt: 'Panoramic color view of a rugged limestone high-mountain valley dusted with snow under deep blue skies, Picos de Europa, Spain — fine art landscape photography by Peter B Chase' },
-          { type: 'text', title: 'Whiskey', content: 'The bitter crust of rock ground to dust under my boots\nas I finally emerged into the wind\n\nAlone shivering\nI pulled the coarse wool sweater from the orange rucksack\nover my head\nsmelling whiskey and campfire smoke\nand so many other trips without you\n\nYou were older, you should have helped me\nfind trails through the canyon\n\nBut I had to search for you\nat the back of the old cemetery\ncold rain washing the dust off your stone' },
           { src: 'Sotto Voce/8.jpg', alt: 'Sinuous water-sculpted sandstone walls swirling in warm earth tones of red, rose, and purple, Buckskin Gulch, Utah — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/9.jpg', alt: 'Glowing shaft of light pierces a narrow slot canyon opening, illuminating fire-red sandstone walls rising from deep shadow, Antelope Canyon, Arizona — fine art landscape photography by Peter B Chase' },
-          { type: 'text', title: 'You Don\'t Say', content: '"Do you want Chinese takeout or\nshould I cook?" I ask \nYou say "It doesn\'t matter."  \n"ok" I mutter\n\n"Then maybe we should just go for\na walk?" I ask \nYou say "It doesn\'t matter."\n\nNow I am\nshifting in my seat\n\n"Well then, perhaps we just exist?"\nYour eyes narrow' },
           { src: 'Sotto Voce/10.jpg', alt: 'Black-and-white close-up of sharply eroded sea cliffs with blade-like vertical ridges and deep striations, Na Pali Coast, Kauai — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/11.jpg', alt: 'Blue-toned panorama of jagged Dolomite peaks receding into haze under dramatic storm clouds, northern Italy — fine art landscape photography by Peter B Chase' },
         ],
@@ -2103,14 +2142,15 @@
         i18nKey: 'gallery_elation',
         seoDescription: 'Joyful motion landscapes — fine art photography by Peter B Chase',
         images: [
+          { type: 'text', title: 'You Don\'t Say', content: '"Do you want Chinese takeout or\nshould I cook?" I ask \nYou say "It doesn\'t matter."  \n"ok" I mutter\n\n"Then maybe we should just go for\na walk?" I ask \nYou say "It doesn\'t matter."\n\nNow I am\nshifting in my seat\n\n"Well then, perhaps we just exist?"\nYour eyes narrow' },
           { src: 'Elation/1.jpg', alt: 'Sweeping panorama of Zion Canyon\'s red sandstone walls and green valley floor under vivid blue sky with wispy cirrus clouds, Zion National Park, Utah — fine art landscape photography by Peter B Chase' },
           { src: 'Elation/2.jpg', alt: 'Granite boulder cairn in alpine meadow with jagged rocky peaks rising against a bright blue summer sky, Wind River Range, Wyoming — fine art landscape photography by Peter B Chase' },
           { src: 'Elation/3.jpg', alt: 'Aerial view of turquoise reef with breaking white surf and golden sand beaches framed by tropical jungle, Kauai, Hawaii — fine art landscape photography by Peter B Chase' },
-          { type: 'text', title: 'My Night', content: 'It was warm inside \nthe old chapel\nThe stained glass is so grey at night \nI said\n\nDon\'t you see! you said\nthe windows are beautiful \nfrom the outside' },
           { src: 'Elation/4.jpg', alt: 'Panoramic view of Kolob Canyons\' towering red sandstone cathedral formations rising above lush green vegetation, Zion National Park, Utah — fine art landscape photography by Peter B Chase' },
           { src: 'Elation/5.jpg', alt: 'Helicopter in flight above snow-covered Alpine peaks conveying freedom and motion against a vast mountain panorama, Swiss Alps — fine art landscape photography by Peter B Chase' },
           { src: 'Elation/6.jpg', alt: 'Blazing golden sunset above the cloud layer from Mauna Kea summit, observatory domes silhouetted against a glowing orange horizon, Hawaii — fine art landscape photography by Peter B Chase' },
           { src: 'Elation/7.jpg', alt: 'Tiny skiers cross a knife-edge snowy ridge at Aiguille du Midi with vast glaciers and jagged Alpine peaks beyond, Chamonix, France — fine art landscape photography by Peter B Chase' },
+          { type: 'text', title: 'My Night', content: 'It was warm inside \nthe old chapel\nThe stained glass is so grey at night \nI said\n\nDon\'t you see! you said\nthe windows are beautiful \nfrom the outside' },
           { src: 'Elation/8.jpg', alt: 'Milky Way arching in vivid purple and blue over silhouetted observatory telescope domes above the clouds on Mauna Kea summit, Hawaii — fine art landscape photography by Peter B Chase' },
         ],
         gray:        true,
@@ -2125,7 +2165,6 @@
         images: [
           { src: 'Adagio/1.jpg', alt: 'A woman in a long flowing teal dress walks up a slope of white volcanic rock in warm golden light, Sarakiniko, Milos, Greece — fine art travel photography by Peter B Chase' },
           { src: 'Adagio/3.jpg', alt: 'Black and white close-up of a sinuous tide pool in volcanic tuff rock, its S-curve of dark water winding across pale pitted stone, Sarakiniko, Milos, Greece — fine art travel photography by Peter B Chase' },
-          { type: 'text', title: 'Breathing', content: 'I woke this morning and listened to you breathing\nin darkness of graphite in stillness near silence\na sparrow sang\nin faith the sun would rise again\nas you would love me through another day' },
           { src: 'Adagio/2.jpg', alt: 'Black and white — Sinuously curving volcanic tuff plateau extending to the shimmering Aegean Sea, sea stack at the edge, lone sailboat and distant island silhouettes on the horizon, Sarakiniko, Milos, Greece — fine art travel photography by Peter B Chase' },
           { src: 'Adagio/4.jpg', alt: 'Black and white silhouette view from a sea cave, two rounded sea stacks rising from the shimmering Aegean with a lone sailboat mast at right and island silhouettes beyond, Milos, Greece — fine art travel photography by Peter B Chase' },
         ],
@@ -2148,6 +2187,7 @@
           { src: 'Sierra/Cali 2026 Folio/4.jpg', alt: 'Luminous white-barked trees illuminated on a granite cliff ledge above a dark lake, mysterious and moonlit, Kings Canyon National Park, Eastern Sierra Nevada, California — fine art landscape photography by Peter B Chase' },
           { src: 'Sierra/Cali 2026 Folio/5.jpg', alt: 'Black and white: dead skeletal tree branches arc dramatically across the foreground framing rugged granite spires and pinnacles of the Mount Whitney region, Alabama Hills, Eastern Sierra Nevada, California — fine art landscape photography by Peter B Chase' },
           { src: 'Sierra/Cali 2026 Folio/8.jpg', alt: 'Panoramic dawn view at Rae Lakes, serrated granite ridgeline lit gold by first light reflected symmetrically in crystal-clear water, smooth boulders visible through transparent shallows, Kings Canyon National Park, Eastern Sierra Nevada, California — fine art landscape photography by Peter B Chase' },
+          { type: 'text', title: 'Upstream', content: 'Some couples\' names\npass spell check \nas a compound word\n\nBut feeling like I was \nspending my life savings\nto publish a book of poetry\nI introduced myself to Liz\n\nShe is a silver\narrow\nI am a\ntrout who feels\nthe water is cold' },
         ],
         gray:        true,
         fade:        false,
@@ -2718,7 +2758,7 @@
       if (anyOpen) return;
       if (!_scrollCooldown && scrollRoot.scrollTop < window.innerHeight * 0.5 && e.deltaY > 30) {
         e.preventDefault();
-        _smoothScrollRoot(window.innerHeight);
+        galleriesPanelOpen();
       }
     }, { passive: false });
 
@@ -2739,7 +2779,7 @@
         document.getElementById('mobile-menu').classList.contains('open');
       if (anyOpen) return;
       if (!_scrollCooldown && scrollRoot.scrollTop < window.innerHeight * 0.5 && dy > 50) {
-        _smoothScrollRoot(window.innerHeight);
+        galleriesPanelOpen();
       } else if (!_scrollCooldown && scrollRoot.scrollTop > window.innerHeight * 0.5 && dy < -50 && swipeStartGalTop === 0) {
         _smoothScrollRoot(0);
       }
@@ -2914,7 +2954,7 @@
         <h3>Sotto Voce — Quiet World Landscapes</h3>
         <p>Quiet, powerful landscapes from around the world — fine art photography by Peter B Chase</p>
         <h4>Whiskey — poem by Peter B Chase</h4>
-        <p>The bitter crust of rock ground to dust under my boots as I finally emerged into the wind. Alone shivering I pulled the coarse wool sweater from the orange rucksack over my head smelling whiskey and campfire smoke and a hundred other trips without you. You were older you should have helped me find trails through the canyon. But I had to search for you at the back of the old cemetery my grief washing the dust off your stone.</p>
+        <p>The bitter crust of rock ground to dust under my boots as I finally emerged into the wind. Alone shivering I pulled the coarse wool sweater from the orange rucksack over my head smelling whiskey and campfire smoke and so many other trips without you. You were older, you should have helped me find trails through the canyon. But I had to search for you at the back of the old cemetery, my fingers smearing the dust on your stone.</p>
       </article>
 
       <article>
