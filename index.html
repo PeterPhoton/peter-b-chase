@@ -1064,6 +1064,12 @@
     .gal-arrow:focus-visible { outline: 1px solid rgba(247,245,240,0.4); outline-offset: 4px; }
     #gallery-prev { left: 0; }
     #gallery-next { right: 0; }
+    #gallery-next.is-exit {
+      font-size: clamp(0.65rem, 1vw, 0.85rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
 
     #gallery-close-group {
       position: absolute;
@@ -1976,7 +1982,6 @@
           { src: 'Sotto Voce/2.jpg', alt: 'Dramatic layered green ridgelines of tropical mountains piercing low golden clouds above a hidden waterfall, Kauai, Hawaii — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/3.jpg', alt: 'Sweeping panorama of snow-capped alpine peaks and sheer cliffs under electric blue skies with billowing clouds, European Alps — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/4.jpg', alt: 'The iconic Tre Cime di Lavaredo rock spires rising through swirling mist under brooding blue-gray skies, Dolomites, Italy — fine art landscape photography by Peter B Chase' },
-          { type: 'text', title: 'Whiskey', content: 'The bitter crust of rock ground to dust under my boots\nas I finally emerged into the wind\n\nAlone shivering\nI pulled the coarse wool sweater from the orange rucksack\nover my head\nsmelling whiskey and campfire smoke\nand so many other trips without you\n\nYou were older, you should have helped me\nfind trails through the canyon\n\nBut I had to search for you\nat the back of the old cemetery\nmy fingers smearing \nthe dust on your stone' },
           { src: 'Sotto Voce/5.jpg', alt: 'Lone silhouetted figure stands on a rocky summit above a vast glowing sea of clouds at dusk, Picos de Europa, northern Spain — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/6.jpg', alt: 'Black-and-white panorama of a vast glacier flanked by jagged dark peaks under storm clouds, Mont Blanc massif, France — fine art landscape photography by Peter B Chase' },
           { src: 'Sotto Voce/7.jpg', alt: 'Panoramic color view of a rugged limestone high-mountain valley dusted with snow under deep blue skies, Picos de Europa, Spain — fine art landscape photography by Peter B Chase' },
@@ -2174,6 +2179,7 @@
           { src: 'Adagio/1.jpg', alt: 'A woman in a long flowing teal dress walks up a slope of white volcanic rock in warm golden light, Sarakiniko, Milos, Greece — fine art travel photography by Peter B Chase' },
           { src: 'Adagio/3.jpg', alt: 'Black and white close-up of a sinuous tide pool in volcanic tuff rock, its S-curve of dark water winding across pale pitted stone, Sarakiniko, Milos, Greece — fine art travel photography by Peter B Chase' },
           { src: 'Adagio/2.jpg', alt: 'Black and white — Sinuously curving volcanic tuff plateau extending to the shimmering Aegean Sea, sea stack at the edge, lone sailboat and distant island silhouettes on the horizon, Sarakiniko, Milos, Greece — fine art travel photography by Peter B Chase' },
+          { type: 'text', title: 'Whiskey', content: 'The bitter crust of rock ground to dust under my boots\nas I finally emerged into the wind\n\nAlone shivering\nI pulled the coarse wool sweater from the orange rucksack\nover my head\nsmelling whiskey and campfire smoke\nand so many other trips without you\n\nYou were older, you should have helped me\nfind trails through the canyon\n\nBut I had to search for you\nat the back of the old cemetery\nmy fingers smearing \nthe dust on your stone' },
           { src: 'Adagio/4.jpg', alt: 'Black and white silhouette view from a sea cave, two rounded sea stacks rising from the shimmering Aegean with a lone sailboat mast at right and island silhouettes beyond, Milos, Greece — fine art travel photography by Peter B Chase' },
         ],
         gray:            true,
@@ -2241,10 +2247,14 @@
       if (isLast) {
         setArrow(galPrevBtn, !isFirst);
         setArrow(galNextBtn, true);
+        galNextBtn.textContent = 'exit';
+        galNextBtn.classList.add('is-exit');
         galCloseBtn.classList.add('at-end');
       } else {
         setArrow(galPrevBtn, !isFirst);
         setArrow(galNextBtn, true);
+        galNextBtn.textContent = '›';
+        galNextBtn.classList.remove('is-exit');
         galCloseBtn.classList.remove('at-end');
       }
 
