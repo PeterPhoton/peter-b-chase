@@ -413,6 +413,10 @@
       color: #c9a010;
       text-decoration: none;
       display: block;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
       transition: opacity 0.6s ease;
     }
 
@@ -453,7 +457,7 @@
       margin-top: clamp(0.5rem, 0.77vw, 0.77rem);
     }
 
-    nav a {
+    nav :is(a, button):not(#share-btn) {
       font-family: 'Raleway', sans-serif;
       font-weight: 300;
       font-size: clamp(0.62rem, 0.8vw, 0.75rem);
@@ -461,12 +465,16 @@
       text-transform: uppercase;
       color: var(--ink);
       text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
       transition: opacity 0.45s ease;
     }
 
-    nav a:hover       { opacity: 0.40; }
-    nav a:active      { opacity: 0.25; }
-    nav a:focus-visible {
+    nav :is(a, button):not(#share-btn):hover       { opacity: 0.40; }
+    nav :is(a, button):not(#share-btn):active      { opacity: 0.25; }
+    nav :is(a, button):not(#share-btn):focus-visible {
       outline: 1px solid var(--ink);
       outline-offset: 5px;
     }
@@ -621,7 +629,7 @@
       width: 100%;
     }
 
-    #mobile-nav a {
+    #mobile-nav button:not(.mobile-lang-opt) {
       font-family: 'Raleway', sans-serif;
       font-weight: 400;
       font-size: clamp(0.78rem, 4vw, 1rem);
@@ -636,7 +644,7 @@
       transition: opacity 0.3s ease;
     }
 
-    #mobile-nav a:hover { opacity: 0.4; }
+    #mobile-nav button:not(.mobile-lang-opt):hover { opacity: 0.4; }
 
 
     .mobile-lang {
@@ -1507,7 +1515,7 @@
       #contact-submit { font-size: clamp(1.1rem, 1.36vw, 1.28rem); }
 
       /* Mobile nav and language switcher */
-      #mobile-nav a { font-size: clamp(1.56rem, 8vw, 2rem); }
+      #mobile-nav button:not(.mobile-lang-opt) { font-size: clamp(1.56rem, 8vw, 2rem); }
       .mobile-lang-opt { font-size: clamp(1.2rem, 6vw, 1.4rem); }
 
       /* Gallery viewer: hide overlaid buttons, keep only arrows */
@@ -1717,14 +1725,14 @@
   <!-- Header -->
   <header>
     <div class="logo-group">
-      <a href="/" class="logo" aria-label="Peter B Chase Photography">Peter B Chase</a>
+      <button class="logo" aria-label="Peter B Chase Photography" onclick="window.location.href='/'">Peter B Chase</button>
       <span class="logo-subtitle" style="font-family: 'Raleway', sans-serif; font-weight: 300; letter-spacing: 0.06em; font-size: clamp(0.86rem, 1.44vw, 1.44rem); color: var(--ink); opacity: 0.80; position: relative; top: 0;">Light and Language</span>
     </div>
     <nav aria-label="Main navigation">
-      <a href="#galleries" data-i18n="nav_galleries">Galleries</a>
-      <a href="#why" data-i18n="nav_why">Why</a>
-      <a href="#art" data-i18n="nav_art">But Is It Art?</a>
-      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <button data-panel="galleries" data-i18n="nav_galleries">Galleries</button>
+      <button data-panel="why" data-i18n="nav_why">Why</button>
+      <button data-panel="art" data-i18n="nav_art">But Is It Art?</button>
+      <button data-panel="contact" data-i18n="nav_contact">Contact</button>
       <button id="share-btn" aria-label="Share this site" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
@@ -1775,10 +1783,10 @@
       </svg>
     </button>
     <div id="mobile-nav">
-      <a href="#galleries" data-i18n="nav_galleries">Galleries</a>
-      <a href="#why" data-i18n="nav_why">Why</a>
-      <a href="#art" data-i18n="nav_art">But Is It Art?</a>
-      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <button data-panel="galleries" data-i18n="nav_galleries">Galleries</button>
+      <button data-panel="why" data-i18n="nav_why">Why</button>
+      <button data-panel="art" data-i18n="nav_art">But Is It Art?</button>
+      <button data-panel="contact" data-i18n="nav_contact">Contact</button>
 
       <div class="mobile-lang">
         <button class="mobile-lang-opt" data-lang="en">🇺🇸 EN</button>
@@ -2572,8 +2580,8 @@
       document.getElementById('contact-error').textContent = '';
     }
 
-    document.querySelectorAll('a[href="#contact"]').forEach(el => el.addEventListener('click', e => {
-      e.preventDefault(); contactOpen();
+    document.querySelectorAll('[data-panel="contact"]').forEach(el => el.addEventListener('click', () => {
+      contactOpen();
     }));
 
     document.getElementById('contact-close')?.addEventListener('click', contactClose);
@@ -2598,8 +2606,8 @@
       whyPanel.setAttribute('aria-hidden', 'true');
     }
 
-    document.querySelectorAll('a[href="#why"]').forEach(el => el.addEventListener('click', e => {
-      e.preventDefault(); whyOpen();
+    document.querySelectorAll('[data-panel="why"]').forEach(el => el.addEventListener('click', () => {
+      whyOpen();
     }));
 
     document.getElementById('why-close')?.addEventListener('click', whyClose);
@@ -2642,8 +2650,8 @@
       artPanel.setAttribute('aria-hidden', 'true');
     }
 
-    document.querySelectorAll('a[href="#art"]').forEach(el => el.addEventListener('click', e => {
-      e.preventDefault(); artOpen();
+    document.querySelectorAll('[data-panel="art"]').forEach(el => el.addEventListener('click', () => {
+      artOpen();
     }));
 
     document.getElementById('art-close')?.addEventListener('click', artClose);
@@ -2728,8 +2736,8 @@
       galleriesPanel.setAttribute('aria-hidden', 'true');
     }
 
-    document.querySelectorAll('a[href="#galleries"]').forEach(el => el.addEventListener('click', e => {
-      e.preventDefault(); galleriesPanelOpen();
+    document.querySelectorAll('[data-panel="galleries"]').forEach(el => el.addEventListener('click', () => {
+      galleriesPanelOpen();
     }));
 
     document.getElementById('galleries-close')?.addEventListener('click', galleriesPanelClose);
@@ -2880,7 +2888,7 @@
     hamburger.addEventListener('click', mobileMenuOpen);
     mobileClose.addEventListener('click', mobileMenuClose);
 
-    document.querySelectorAll('#mobile-nav a').forEach(a => {
+    document.querySelectorAll('#mobile-nav [data-panel]').forEach(a => {
       a.addEventListener('click', mobileMenuClose);
     });
 
