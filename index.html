@@ -1387,7 +1387,7 @@
         grid-template-columns: repeat(2, 1fr);
         column-gap: clamp(1.5rem, 4vw, 3rem);
         row-gap: clamp(3.5rem, 8vw, 5rem);
-        padding: 0 clamp(1.5rem, 5vw, 3rem) clamp(8rem, 20vh, 12rem);
+        padding: 0 clamp(1.5rem, 5vw, 3rem) clamp(12rem, 35vh, 20rem);
       }
       .gallery-card:nth-child(n) { margin-top: 0; }
       .gallery-card:nth-child(odd)  { margin-top: 0; }
@@ -1943,11 +1943,10 @@
     function advanceSlide() {
       let next = slideIndex + 1;
       if (next >= slides.length) next = 1; // skip poem (index 0) on wrap
-      slides[next].style.zIndex = '2';
-      slides[slideIndex].style.zIndex = '1';
-      slides[next].classList.add('on');
-      slides[slideIndex].classList.remove('on');
+      const prev = slideIndex;
       slideIndex = next;
+      slides[next].classList.add('on');
+      slides[prev].classList.remove('on');
     }
 
     const slideDwell = window.innerWidth < 900 ? 6000 : 8000;
