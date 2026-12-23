@@ -1945,12 +1945,17 @@
       if (next >= slides.length) next = 1; // skip poem (index 0) on wrap
       const prev = slideIndex;
       slideIndex = next;
-      slides[next].classList.add('on');
-      slides[prev].classList.remove('on');
+      requestAnimationFrame(() => {
+        void slides[next].getBoundingClientRect(); // commit layout so transition fires on mobile
+        requestAnimationFrame(() => {
+          slides[next].classList.add('on');
+          slides[prev].classList.remove('on');
+        });
+      });
     }
 
     const slideDwell = window.innerWidth < 900 ? 6000 : 8000;
-    const poemDwell = 8000;
+    const poemDwell = 6000;
     setTimeout(() => {
       advanceSlide();
       setInterval(advanceSlide, slideDwell);
